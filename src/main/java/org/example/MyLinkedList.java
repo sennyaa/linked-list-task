@@ -4,16 +4,16 @@ import java.util.List;
 import java.util.Objects;
 
 public class MyLinkedList<T> implements MyLinkedListInterface<T> {
-    transient int size = 0;
-    transient Node<T> head = null;
-    transient Node<T> tail = null;
+    private int size = 0;
+    private Node<T> head = null;
+    private Node<T> tail = null;
 
     private static class Node<T> {
-        T value;
-        Node<T> prev = null;
-        Node<T> next = null;
+        private T value;
+        private Node<T> prev = null;
+        private Node<T> next = null;
 
-        Node (Node<T> prev, T value, Node<T> next ) {
+        Node(Node<T> prev, T value, Node<T> next) {
             this.value = value;
             this.prev = prev;
             this.next = next;
@@ -30,7 +30,7 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
             i++;
         }
 
-        return  node;
+        return node;
     }
 
     private Node<T> searchNodeByValue(T value) {
@@ -51,12 +51,12 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
 
             node = node.next;
         }
-        return  null;
+        return null;
     }
 
     private void indexIsCorrectForExisting(int index) {
 
-        if (index < 0 || index > size) {
+        if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Индекс не существует");
         }
 
@@ -64,7 +64,7 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
 
     private void indexIsCorrectForNonExisting(int index) {
 
-        if (index < 0 || index >= size) {
+        if (index < 0 || index > size) {
             throw new IndexOutOfBoundsException("Индекс не существует");
         }
 
@@ -76,8 +76,7 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
 
         if (tail == null) {
             head = newNode;
-        }
-        else {
+        } else {
             tail.next = newNode;
         }
 
@@ -153,8 +152,10 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
 
         if (index == 0) {
             removedValue = head.value;
+            Node<T> oldNode = head;
             head = head.next;
             size--;
+            oldNode = null;
             return removedValue;
         }
 
@@ -187,18 +188,18 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
 
         if (node.prev != null) {
             node.prev.next = node.next;
-        }
-        else {
+        } else {
             head = node.next;
         }
 
         if (node.next != null) {
             node.next.prev = node.prev;
-        }
-        else {
+        } else {
             tail = node.prev;
         }
 
+        node.prev = null;
+        node.next = null;
         size--;
         return true;
     }
