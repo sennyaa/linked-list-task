@@ -5,11 +5,14 @@
     <scanScope>JavaOnly</scanScope>
     <copyLibs>true</copyLibs>
     <option name="thirdPartyClasspath" />
-    <option name="activeLocationIds" />
+    <option name="activeLocationIds">
+      <option value="a94364a8-8934-409e-b0d7-19625a521db4" />
+    </option>
     <option name="locations">
       <list>
         <ConfigurationLocation id="bundled-sun-checks" type="BUNDLED" scope="All" description="Sun Checks">(bundled)</ConfigurationLocation>
         <ConfigurationLocation id="bundled-google-checks" type="BUNDLED" scope="All" description="Google Checks">(bundled)</ConfigurationLocation>
+        <ConfigurationLocation id="a94364a8-8934-409e-b0d7-19625a521db4" type="LOCAL_FILE" scope="All" description="1">C:\Users\senen\IdeaProjects\linked-list-task\checkstyle.xml</ConfigurationLocation>
       </list>
     </option>
   </component>

@@ -22,12 +22,26 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
     }
 
     private Node<T> searchNodeByIndex(int index) {
-        int i = 0;
-        Node<T> node = head;
+        Node<T> node;
+        int i;
+        if (index < size / 2) {
+            node = head;
+            i = 0;
 
-        while (i < index) {
-            node = node.next;
-            i++;
+            while (i < index) {
+                node = node.next;
+                i++;
+            }
+
+        } else {
+            node = tail;
+            i = size - 1;
+
+            while (i > index) {
+                node = node.prev;
+                i--;
+            }
+
         }
 
         return node;
@@ -37,13 +51,6 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
         Node<T> node = head;
 
         while (node != null) {
-
-            if (value == null) {
-
-                if (node.value == null) {
-                    return node;
-                }
-            }
 
             if (Objects.equals(node.value, value)) {
                 return node;
@@ -123,15 +130,9 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
     public T get(int index) {
         indexIsCorrectForExisting(index);
 
-        Node<T> node = head;
-        int i = 0;
+        T value = searchNodeByIndex(index).value;
 
-        while (i < index) {
-            node = node.next;
-            i++;
-        }
-
-        return node.value;
+        return value;
     }
 
     @Override
@@ -181,11 +182,6 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
             return false;
         }
 
-        if (node.prev == null && node.next == null) {
-            head = null;
-            tail = null;
-        }
-
         if (node.prev != null) {
             node.prev.next = node.next;
         } else {
@@ -201,6 +197,7 @@ public class MyLinkedList<T> implements MyLinkedListInterface<T> {
         node.prev = null;
         node.next = null;
         size--;
+
         return true;
     }
 
